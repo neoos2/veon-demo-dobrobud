@@ -1,0 +1,64 @@
+/* Hallmark · shape: address index · genre: modern-minimal · theme: custom · job: visit+hire · idea: "Добробуд говорить адресами: головна — адресний покажчик Тернополя у кольорах власних фасадів" · vibe: "бетон, вохра, адреси, спокійна впевненість"
+ * paper: #E4E3DF · accent: #E1A23A · display: Geologica · body: Golos Text · hero: фото власного будинку з логотипом на фасаді + брунатний цоколь з H1 і телефоном відділу продажу · nav: світла закріплена шапка, якорі і телефон · footer: бетонний, логотип у натуральному розмірі, майбутні розділи у два стовпці · imagery: client photos · signature: адресний покажчик — вулиця і номер будинку великим набором з вохряною планкою
+ * axes: light/geometric-sans/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: imagery, фото клієнта різних років — одна обробка, кадр за фасадом, великі фото лише там, де роздільність дозволяє */
+/* Hallmark · answer F4 · .btn--dark is the only filled button on the ochre contacts panel, where an ochre button would vanish; one filled primary per surface */
+/* Hallmark · answer 49 · button labels are split into nowrap spans (.btn > span), they wrap only between label and number */
+/* Hallmark · answer F19 · weights follow concept.md: Geologica 500/700 for heads and addresses, Golos Text 400/500/600 for text and controls */
+/* Hallmark · answer 28a · the footer logo is the last image on the page; the LCP image is the hero photo with fetchpriority=high */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). Breakpoints: 48rem (768), 64rem (1024), 72rem (1152), 90rem (1440). */
+:root {
+  /* palette */
+  --color-bg: #E4E3DF;          /* concrete */
+  --color-surface: #F4F3F0;     /* rows, light text on brown */
+  --color-text: #1E1C1A;        /* graphite */
+  --color-muted: #55504A;       /* secondary text, field borders */
+  --color-brown: #4E3227;       /* facade trim: hero plinth, method */
+  --color-accent: #E1A23A;      /* facade ochre: fills only, never text on light */
+  --color-link: #8A5A12;        /* deep ochre: links on light */
+  --color-line: #B9B6AF;        /* decorative dividers only */
+  --color-accent-ink: var(--color-text); /* text on ochre, 7.63:1 */
+  --color-on-dark: var(--color-surface);
+  --color-focus: var(--color-text);
+
+  /* type */
+  --font-display: "Geologica", "Geologica Fallback", system-ui, sans-serif;
+  --font-body: "Golos Text", "Golos Fallback", system-ui, sans-serif;
+  --fs-h1: clamp(2.5rem, 1.6rem + 3.2vw, 4.5rem);        /* 40 → 72 */
+  --fs-index: clamp(2.25rem, 1.4rem + 3vw, 4rem);        /* 36 → 64 */
+  --fs-h2: clamp(1.875rem, 1.4rem + 1.6vw, 2.75rem);     /* 30 → 44 */
+  --fs-h3: clamp(1.25rem, 1.1rem + .4vw, 1.5rem);        /* 20 → 24 */
+  --fs-body: clamp(1.0625rem, 1rem + .15vw, 1.125rem);   /* 17 → 18 */
+  --fs-small: .875rem;                                    /* 14 */
+  --lh-head: 1.08;
+  --lh-body: 1.55;
+  --measure: 68ch;
+
+  /* space: 8-based rhythm */
+  --s-1: .5rem;   /* 8 */
+  --s-2: 1rem;    /* 16 */
+  --s-3: 1.5rem;  /* 24 */
+  --s-4: 2.5rem;  /* 40 */
+  --s-5: 4rem;    /* 64 */
+  --s-6: 6.5rem;  /* 104 */
+  --s-7: 10.5rem; /* 168 */
+  --space: clamp(1.25rem, .4rem + 3.6vw, 5rem);  /* page gutter 20 → 80 */
+  --gap: clamp(1rem, .8rem + .6vw, 1.5rem);      /* grid gap 16 → 24 */
+  --section: clamp(var(--s-5), 2rem + 6vw, var(--s-7));
+  --container: 80rem; /* 1280 */
+  --header-h: 4rem;
+
+  /* shape */
+  --radius: 2px;
+  --bar: 6px;
+  --tap: 3rem; /* 48 */
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+  --dur-fast: 160ms;
+  --dur-hero: 800ms;
+}
+@media (max-width: 47.99rem) {
+  :root { --header-h: 3.5rem; --dur: 350ms; --dur-hero: 500ms; }
+}

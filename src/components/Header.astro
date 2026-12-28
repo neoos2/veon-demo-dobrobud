@@ -1,0 +1,45 @@
+---
+// Sticky header: logo to the top, anchors of the homepage, sales phone. `prefix` lets other pages (404) point to the homepage anchors.
+import { nav, sales } from "../data/contacts";
+interface Props { prefix?: string; }
+const { prefix = "" } = Astro.props;
+const B = import.meta.env.BASE_URL;
+---
+<header class="site-header">
+  <div class="container site-header__in">
+    <a class="brand" href={prefix + "#top"}>
+      <picture>
+        <source srcset={B + "img/logo.webp"} type="image/webp" />
+        <img src={B + "img/logo.png"} width="354" height="150" alt="Добробуд, будівельна компанія — на початок сторінки" />
+      </picture>
+    </a>
+    <nav class="nav-main" aria-label="Розділи головної">
+      <ul>
+        {nav.map((n) => <li><a href={prefix + n.href}>{n.text}</a></li>)}
+      </ul>
+    </nav>
+    <a class="head-phone" href={sales.tel}>
+      <span class="head-phone__label">{sales.label}</span>
+      <span class="head-phone__num">{sales.phone}</span>
+    </a>
+    <a class="btn btn--accent head-call" href={sales.tel} aria-label={`Зателефонувати у відділ продажу ${sales.phone}`}>Зателефонувати</a>
+    <button class="menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">
+      <span class="menu-btn__bars" aria-hidden="true"></span><span class="menu-btn__label">Меню</span>
+    </button>
+  </div>
+  <dialog id="menu" class="menu-panel" aria-label="Меню">
+    <div class="menu-panel__top">
+      <img src={B + "img/logo.png"} width="354" height="150" alt="" class="menu-panel__logo" />
+      <button class="menu-close" type="button">Закрити</button>
+    </div>
+    <nav aria-label="Розділи головної, меню">
+      <ul>
+        {nav.map((n) => <li><a href={prefix + n.href}>{n.text}</a></li>)}
+      </ul>
+    </nav>
+    <p class="menu-panel__phone">
+      <span>{sales.label}</span>
+      <a class="btn btn--accent btn--wide" href={sales.tel}><span>Зателефонувати:</span> <span>{sales.phone}</span></a>
+    </p>
+  </dialog>
+</header>

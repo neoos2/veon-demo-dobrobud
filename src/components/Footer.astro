@@ -1,0 +1,28 @@
+---
+// Footer: logo at natural size, company line, future pages as inactive items.
+import FutureLink from "./FutureLink.astro";
+import { SOON } from "../data/contacts";
+interface Props { prefix?: string; }
+const { prefix = "" } = Astro.props;
+const B = import.meta.env.BASE_URL;
+const colA = ["Каталог об'єктів", "Підбір квартири", "Умови купівлі", "Будівельні послуги"];
+const colB = ["Оренда приміщень", "Хід будівництва", "Про компанію", "Політика конфіденційності"];
+---
+<footer class="site-footer">
+  <div class="container site-footer__in">
+    <div class="site-footer__brand">
+      <a class="brand" href={prefix + "#top"}>
+        <picture>
+          <source srcset={B + "img/logo.webp"} type="image/webp" />
+          <img src={B + "img/logo.png"} width="354" height="150" alt="Добробуд — на початок сторінки" loading="lazy" />
+        </picture>
+      </a>
+      <p>ТОВ «Добробуд», Тернопіль</p>
+    </div>
+    <nav class="site-footer__nav" aria-label="Розділи повної версії сайту">
+      <ul>{colA.map((t) => <li><FutureLink note={SOON}>{t}</FutureLink></li>)}</ul>
+      <ul>{colB.map((t) => <li><FutureLink note={SOON}>{t}</FutureLink></li>)}</ul>
+    </nav>
+    <p class="site-footer__copy">© Добробуд</p>
+  </div>
+</footer>

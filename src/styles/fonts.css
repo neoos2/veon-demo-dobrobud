@@ -1,0 +1,9 @@
+/* Self-hosted Google Fonts (OFL), cyrillic + latin subset, woff2. Relative paths: Vite fingerprints them and respects the base path. */
+@font-face { font-family: "Geologica"; font-style: normal; font-weight: 500; font-display: swap; src: url("../assets/fonts/geologica-500.woff2") format("woff2"); }
+@font-face { font-family: "Geologica"; font-style: normal; font-weight: 700; font-display: swap; src: url("../assets/fonts/geologica-700.woff2") format("woff2"); }
+@font-face { font-family: "Golos Text"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/golos-400.woff2") format("woff2"); }
+@font-face { font-family: "Golos Text"; font-style: normal; font-weight: 500; font-display: swap; src: url("../assets/fonts/golos-500.woff2") format("woff2"); }
+@font-face { font-family: "Golos Text"; font-style: normal; font-weight: 600; font-display: swap; src: url("../assets/fonts/golos-600.woff2") format("woff2"); }
+/* metric-matched local fallbacks to keep the swap calm */
+@font-face { font-family: "Geologica Fallback"; src: local("Arial"), local("Liberation Sans"), local("Helvetica"); size-adjust: 106%; ascent-override: 92%; descent-override: 24%; line-gap-override: 0%; }
+@font-face { font-family: "Golos Fallback"; src: local("Arial"), local("Liberation Sans"), local("Helvetica"); size-adjust: 101%; ascent-override: 94%; descent-override: 25%; line-gap-override: 0%; }

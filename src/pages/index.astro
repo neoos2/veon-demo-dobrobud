@@ -1,0 +1,288 @@
+---
+// Homepage of Добробуд: «Добробуд говорить адресами» (design/concept.md). Facts: veon/client.json.
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Photo from "../components/Photo.astro";
+import { sales, supply, accounts, address, mapUrl, instagram, SOON } from "../data/contacts";
+const B = import.meta.env.BASE_URL;
+
+const title = "Добробуд — будівельна компанія в Тернополі з 1998 року";
+const description =
+  "Житлові будинки, котеджі й комерційні об'єкти в Тернополі. Бетон з доставкою, будівельна техніка, оренда приміщень. Відділ продажу: (0352) 42-56-15.";
+
+// Instagram collection names, written as in the source
+const addresses = [
+  { street: "Федьковича,", no: "7" },
+  { street: "Чернівецька,", no: "68" },
+  { street: "Чернівецька,", no: "64а" },
+  { street: "Тролейбусна,", no: "5" },
+];
+
+const built = [
+  { name: "built-1", widths: [470, 940], alt: "Багатоповерховий житловий будинок з галереї компанії, вигляд з вулиці" },
+  { name: "built-2", widths: [470, 940], alt: "Житловий будинок з вохряно-брунатним фасадом з галереї компанії" },
+  { name: "built-3", widths: [470, 940], alt: "Багатоповерховий будинок з помаранчевим фасадом з галереї компанії" },
+  { name: "built-4", widths: [470, 836], alt: "Цегляний житловий будинок з балконами і внутрішнім двором з галереї компанії" },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: "Добробуд",
+  legalName: "ТОВ «Добробуд»",
+  description,
+  foundingDate: "1998",
+  telephone: "+380352425615",
+  email: sales.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "вул. Тролейбусна, 11д",
+    addressLocality: "Тернопіль",
+    postalCode: "46027",
+    addressCountry: "UA",
+  },
+  areaServed: "Тернопіль і Тернопільський регіон",
+  sameAs: [instagram.url],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script type="application/ld+json" data-rec="SE-R004" slot="head" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+
+  <Section id="hero" rec="W-R001, W-R005, W-R011, SE-R002" class="hero">
+    <div class="hero__media">
+      <picture>
+        <source
+          media="(max-width: 47.99rem)"
+          srcset={`${B}img/hero-m-480.webp 480w, ${B}img/hero-m-720.webp 720w, ${B}img/hero-m-960.webp 960w`}
+          sizes="100vw"
+          width="960"
+          height="1280"
+        />
+        <img
+          src={`${B}img/hero-1920.webp`}
+          srcset={`${B}img/hero-768.webp 768w, ${B}img/hero-1280.webp 1280w, ${B}img/hero-1920.webp 1920w`}
+          sizes="100vw"
+          width="1920"
+          height="1047"
+          alt="Багатоповерховий будинок «Добробуду» у Тернополі: вохряний фасад з брунатними смугами і логотипом компанії"
+          fetchpriority="high"
+          decoding="sync"
+        />
+      </picture>
+    </div>
+    <div class="hero__plinth">
+      <div class="container hero__grid">
+        <h1>Будуємо житло в Тернополі з 1998 року</h1>
+        <div class="hero__side">
+          <p class="hero__lead">Багатоповерхові будинки, котеджі й комерційні об'єкти. Бетон власного виробництва, будівельна техніка, оренда приміщень.</p>
+          <div class="hero__actions">
+            <a class="btn btn--accent btn--lg" href={sales.tel}>
+              <span>{sales.label}:</span> <span>{sales.phone}</span>
+            </a>
+            <a class="link link--on-dark" href="#addresses">Дивитися адреси</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="addresses" rec="W-R003, SE-R006, MA-R003" class="addresses section">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Адреси, де ми будуємо зараз</h2>
+        <p>Так ці будинки названо в добірках нашого Instagram. Наявність, планування й умови — у відділі продажу.</p>
+      </div>
+      <ol class="index" aria-label="Адреси будинків">
+        {addresses.map((a) => (
+          <li>
+            <FutureLink note={SOON} class="index__row">
+              <span class="index__street">{a.street}</span><span class="index__no">{a.no}</span>
+            </FutureLink>
+          </li>
+        ))}
+      </ol>
+      <p class="collections">
+        Інші добірки в Instagram: «єОселя», «єВідновлення», «Житло з ремонтом», «Оренда для ВПО».
+        Умови цих пропозицій уточнюйте у відділі продажу.
+      </p>
+      <div class="actions">
+        <a class="btn btn--accent" href={sales.tel}>
+          <span>{sales.label}:</span> <span>{sales.phone}</span>
+        </a>
+        <a class="btn btn--line" href={instagram.url} rel="noopener" target="_blank"><span>Instagram</span> <span>{instagram.handle}</span></a>
+        <FutureLink note={SOON} class="soon-btn">
+          Підбір квартири<span class="soon-btn__hint" aria-hidden="true">{SOON}</span>
+        </FutureLink>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="projects" rec="W-R004, W-R010" class="projects section">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Проєкти компанії</h2>
+        <p>Три проєкти, які «Добробуд» описує на своєму сайті. Ціни й терміни уточнюйте у відділі продажу.</p>
+      </div>
+      <div class="projects__grid">
+        <figure class="proj proj--big" data-reveal>
+          <div class="proj__img">
+            <Photo name="obolonia" widths={[560, 840, 1200]} ratio={[4, 5]} sizes="(min-width: 64rem) 52vw, 100vw" alt="Висотний житловий будинок з помаранчевим завершенням фасаду на тлі неба" />
+          </div>
+          <figcaption>
+            <p class="proj__place">вул. Білогірська, Тернопіль</p>
+            <h3>Екоквартал «Оболоня-парк»</h3>
+            <p>Група будинків з можливістю довільного планування в екологічно чистій зоні Тернополя, недалеко від річки Серет, центру міста і гідропарку.</p>
+          </figcaption>
+        </figure>
+        <div class="projects__side">
+          <figure class="proj" data-reveal style="--reveal-delay:120ms">
+            <div class="proj__img">
+              <Photo name="klenovyi" widths={[480, 720, 1080]} ratio={[3, 2]} sizes="(min-width: 64rem) 36vw, 100vw" alt="Ряд дво- і триповерхових цегляних котеджів з гаражами вздовж вулиці" />
+            </div>
+            <figcaption>
+              <p class="proj__place">Тернопіль</p>
+              <h3>Котеджне містечко «Кленовий гай»</h3>
+              <p>Частинка Канади в Тернополі. Централізоване міське водопостачання та каналізація, електромережа, газопостачання, вуличне освітлення та під'їзна дорога.</p>
+            </figcaption>
+          </figure>
+          <figure class="proj" data-reveal style="--reveal-delay:200ms">
+            <div class="proj__img">
+              <Photo name="mykulynetska" widths={[480, 720, 1076]} ratio={[3, 2]} sizes="(min-width: 64rem) 36vw, 100vw" alt="Візуалізація двоповерхових зблокованих будинків з окремими входами і паркуванням" />
+              <span class="proj__tag">Візуалізація</span>
+            </div>
+            <figcaption>
+              <p class="proj__place">вул. Микулинецька, 115</p>
+              <h3>Дванадцять зблокованих житлових будинків</h3>
+              <p>Індивідуальні зблоковані житлові будинки в Тернополі, товариство «Цукровар».</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="more">
+        <FutureLink note={SOON} class="soon-link">Каталог об'єктів</FutureLink>
+        <FutureLink note={SOON} class="soon-link">Хід будівництва</FutureLink>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="directions" rec="SE-R006" class="directions section">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Чим ми займаємося</h2>
+        <p>Три напрями компанії. Усі замовлення — за телефонами відділів у контактах.</p>
+      </div>
+      <div class="dirs">
+        <div class="dir">
+          <h3>Житло</h3>
+          <ul>
+            <li>Багатоповерхові житлові будинки</li>
+            <li>Котеджі</li>
+            <li>Об'єкти комерційного і виробничого призначення</li>
+          </ul>
+          <a class="link" href="#projects">До проєктів компанії</a>
+        </div>
+        <div class="dir dir--services">
+          <h3>Будівельні послуги</h3>
+          <Photo class="dir__img" name="concrete" widths={[420, 647]} ratio={[647, 429]} sizes="(min-width: 64rem) 26rem, 100vw" alt="Бетонний вузол і автобетонозмішувач з написом «Добробуд»" />
+          <ul>
+            <li>Бетон власного виробництва з доставкою автобетонозмішувачами об'ємом від чотирьох до шести кубометрів</li>
+            <li>Будівельна техніка: автокран, екскаватор, грейдер тощо</li>
+            <li>Перевезення сипучих вантажів вагою до сорока тонн</li>
+            <li>Послуги палебоя: влаштування паль для фундаментів</li>
+            <li>Теплоізоляція піною</li>
+            <li>Гідроізоляція безшовною мембраною</li>
+            <li>Монолітно-каскадний метод</li>
+          </ul>
+          <FutureLink note={SOON} class="soon-link">Будівельні послуги</FutureLink>
+        </div>
+        <div class="dir">
+          <h3>Оренда</h3>
+          <ul>
+            <li>Складські і виробничі приміщення в Тернополі</li>
+            <li>Офісні і торгові приміщення в торгово-офісному центрі</li>
+          </ul>
+          <FutureLink note={SOON} class="soon-link">Оренда приміщень</FutureLink>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="method" class="method">
+    <div class="method__grid">
+      <figure class="method__img">
+        <Photo name="frame" widths={[600, 1000, 1600]} ratio={[4, 3]} sizes="(min-width: 64rem) 58vw, 100vw" alt="Монолітний каркас багатоповерхового будинку під час будівництва" />
+      </figure>
+      <div class="method__text">
+        <h2>Каркасно-монолітний метод</h2>
+        <p>«Добробуд» споруджує об'єкти каркасно-монолітним методом. В процесі будівництва зводиться міцний залізобетонний каркас, заповнений легким матеріалом. Це дозволяє зменшити тиск на фундамент.</p>
+        <h3>Бетон власного виробництва</h3>
+        <p>Виготовляємо бетон на власних виробничих потужностях і доставляємо автобетонозмішувачами до споживача в Тернопільському регіоні.</p>
+        <h3>Монолітно-каскадний метод</h3>
+        <p>Ще один метод зведення будівель, який компанія пропонує серед своїх будівельних послуг.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="about" class="about section">
+    <div class="container">
+      <div class="about__head">
+        <p class="about__year" data-v="1998" aria-hidden="true"></p>
+        <div class="about__text">
+          <h2>З 1998 року в Тернополі</h2>
+          <p>Товариство з обмеженою відповідальністю «Добробуд» господарює на будівельному ринку України з 1998 року. Наша діяльність — будівництво багатоповерхових житлових будинків, котеджів, об'єктів комерційного і виробничого призначення.</p>
+          <p>Офіс компанії — у Тернополі, на вулиці Тролейбусній.</p>
+          <FutureLink note={SOON} class="soon-link">Про компанію</FutureLink>
+        </div>
+      </div>
+    </div>
+    <figure class="strip">
+      <ul class="strip__list" aria-label="Будинки з галереї компанії">
+        {built.map((p, i) => (
+          <li data-reveal style={`--reveal-delay:${i * 90}ms`}>
+            <Photo name={p.name} widths={p.widths} ratio={[4, 3]} sizes="(min-width: 64rem) 30rem, 80vw" alt={p.alt} />
+          </li>
+        ))}
+      </ul>
+      <figcaption class="container">Будинки з галереї компанії</figcaption>
+    </figure>
+  </Section>
+
+  <Section id="contacts" rec="W-R002, GA-R002, SE-R005, S-R001" class="contacts">
+    <div class="container contacts__grid">
+      <div class="contacts__main">
+        <h2>Контакти відділів</h2>
+        <div class="dept dept--main">
+          <h3>{sales.label}</h3>
+          <p><span class="k">Тел.:</span> <a href={sales.tel}>{sales.phone}</a></p>
+          <p><span class="k">E-mail:</span> <a href={`mailto:${sales.email}`}>{sales.email}</a></p>
+          <a class="btn btn--dark" href={sales.tel}>Зателефонувати</a>
+        </div>
+        <div class="depts">
+          <div class="dept">
+            <h3>{supply.label}</h3>
+            <p><span class="k">Тел.:</span> <a href={supply.tel}>{supply.phone}</a></p>
+            <p><span class="k">E-mail:</span> <a href={`mailto:${supply.email}`}>{supply.email}</a></p>
+          </div>
+          <div class="dept">
+            <h3>{accounts.label}</h3>
+            <p><span class="k">Тел./факс:</span> <a href={accounts.tel}>{accounts.phone}</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="contacts__aside">
+        <h3>Офіс</h3>
+        <address>{address}</address>
+        <a class="link link--dark" href={mapUrl} rel="noopener" target="_blank">Відкрити на карті</a>
+        <h3>Instagram</h3>
+        <p>Добірки з адресами будинків, які ми будуємо.</p>
+        <a class="link link--dark" href={instagram.url} rel="noopener" target="_blank">{instagram.handle}</a>
+      </div>
+    </div>
+  </Section>
+
+  <Footer slot="footer" />
+</Base>
